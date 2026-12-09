@@ -1,0 +1,893 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Nethmini Devindika</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: warm editorial page. Serif headlines over ivory, one clay accent, photos in arched
+   frames set off-axis from the text, and a faint route network drifting behind the hero. */
+:root{
+  --bg:#FAF9F5; --bg-alt:#F0EEE6; --surface:#FFFFFF; --tint:#E8E6DC;
+  --ink:#141413; --ink-2:#3D3D3A; --muted:#6A6860; --line:#E2DED2; --net:#DCD7C9;
+  --clay:#D97757; --clay-ink:#B04F2C; --sky:#CFDAEE;
+  --band:#191918; --band-ink:#FAF9F5; --band-muted:#B5B2A8; --band-line:#3A3936;
+  --shadow:0 1px 2px rgba(20,20,19,.05),0 14px 34px -14px rgba(20,20,19,.18);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1F1E1D; --bg-alt:#262624; --surface:#2B2A27; --tint:#33322E;
+    --ink:#F5F4EE; --ink-2:#D3D0C6; --muted:#A19E94; --line:#3B3A36; --net:#383733;
+    --clay:#D97757; --clay-ink:#E8916F; --sky:#2C3856;
+    --band:#141413; --band-ink:#FAF9F5; --band-muted:#A8A59B; --band-line:#34332F;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1F1E1D; --bg-alt:#262624; --surface:#2B2A27; --tint:#33322E;
+  --ink:#F5F4EE; --ink-2:#D3D0C6; --muted:#A19E94; --line:#3B3A36; --net:#383733;
+  --clay:#D97757; --clay-ink:#E8916F; --sky:#2C3856;
+  --band:#141413; --band-ink:#FAF9F5; --band-muted:#A8A59B; --band-line:#34332F;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
+::selection{background:var(--clay);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:1152px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.08}
+h3{font-size:1.35rem;line-height:1.25}
+em{font-style:italic}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--clay-ink);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";flex:none;width:28px;height:1.5px;background:currentColor}
+.lede{color:var(--ink-2);font-size:1.125rem;max-width:38rem}
+
+/* ---------- header ---------- */
+.head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.head.is-stuck{border-bottom-color:var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--clay);color:#fff;font-family:var(--serif);font-style:italic;font-size:1rem;font-weight:500;transition:transform .5s var(--ease)}
+.brand:hover .brand-mark{transform:rotate(-12deg) scale(1.06)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-size:.9375rem;color:var(--ink-2);padding:.4rem .7rem;border-radius:9px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+.nav a.is-active{color:var(--ink);background:var(--tint)}
+.nav a.nav-cta{background:var(--ink);color:var(--bg);margin-left:6px}
+.nav a.nav-cta:hover{background:var(--clay-ink);color:#fff}
+.menu-btn{display:none;font:inherit;font-size:.9375rem;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:.4rem .8rem;cursor:pointer}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.progress span{display:block;height:100%;background:var(--clay);transform:scaleX(0);transform-origin:0 50%}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));box-shadow:var(--shadow)}
+  .nav.is-open{display:flex}
+  .nav a{padding:.7rem .8rem}
+  .nav a.nav-cta{margin:6px 0 0;text-align:center}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.25rem;border-radius:12px;font:inherit;font-weight:500;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .2s,border-color .2s,color .2s}
+.btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--clay-ink);color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--tint)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 52% 78% at 76% 44%,#000 18%,transparent 74%);mask-image:radial-gradient(ellipse 52% 78% at 76% 44%,#000 18%,transparent 74%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,84px);align-items:center;padding-block:clamp(32px,5vw,64px) clamp(32px,4.5vw,56px)}
+.hero-copy{display:grid;gap:26px;min-width:0}
+.status{display:inline-flex;align-items:center;gap:10px;justify-self:start;font-size:.875rem;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem .4rem .7rem}
+.pulse{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--clay);animation:ping 2.2s ease-out infinite}
+h1{font-size:clamp(2.7rem,6.6vw,4.9rem);line-height:1.02;letter-spacing:-.025em;text-wrap:initial}
+h1 .w{display:inline-block}
+.rot-line{display:block;white-space:nowrap}
+.rot{position:relative;display:inline-grid;vertical-align:bottom;color:var(--clay-ink);font-style:italic;transition:width .6s var(--ease)}
+.rot>span{grid-area:1/1;justify-self:start;white-space:nowrap;padding-right:.06em;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .5s,transform .6s var(--ease),filter .5s}
+.rot>span.is-on{opacity:1;transform:none;filter:none}
+.rot>span.is-out{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
+.rot svg{position:absolute;left:0;bottom:-.1em;width:100%;height:.22em;overflow:visible}
+.rot svg path{fill:none;stroke:var(--clay);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero-sub{font-size:clamp(1.0625rem,1.5vw,1.2rem);color:var(--ink-2);max-width:35rem}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.portrait{position:relative;justify-self:end;width:100%;max-width:410px;perspective:1000px}
+.portrait-in{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.blob{position:absolute;z-index:0}
+.blob-a{width:48%;aspect-ratio:1;border-radius:50%;background:var(--clay);left:-10%;bottom:5%;animation:drift 9s ease-in-out infinite alternate}
+.blob-b{width:40%;aspect-ratio:1;border-radius:30%;background:var(--sky);right:-9%;top:9%;animation:drift 11s ease-in-out infinite alternate-reverse}
+.arch{position:relative;z-index:1;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--tint);box-shadow:var(--shadow)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch-hero{aspect-ratio:4/5}
+.arch-hero img{object-position:50% 30%}
+.float{position:absolute;z-index:2;display:flex;align-items:center;gap:.55rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.55rem .85rem;font-size:.8125rem;line-height:1.3;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-weight:600}
+.float span{color:var(--muted)}
+.float i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.float-a{left:-10%;bottom:27%}
+.float-b{right:-5%;bottom:8%;animation-delay:-3s}
+
+.facts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.fact{padding:26px 20px 30px 0;display:grid;gap:4px;align-content:start}
+.fact+.fact{padding-left:24px;border-left:1px solid var(--line)}
+.fact-n{font-family:var(--serif);font-size:clamp(2rem,4vw,2.9rem);line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.fact-n sup{font-size:.5em;color:var(--clay-ink);vertical-align:top;position:relative;top:.25em}
+.fact-l{font-size:.9rem;color:var(--muted);line-height:1.4;max-width:15rem}
+
+@media (max-width:860px){
+  #net{-webkit-mask-image:linear-gradient(transparent 38%,#000 70%,transparent);mask-image:linear-gradient(transparent 38%,#000 70%,transparent)}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .portrait{justify-self:center;max-width:min(330px,80%)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact{padding:20px 14px 22px 0}
+  .fact+.fact{padding-left:0;border-left:0}
+  .fact:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* ---------- marquee ---------- */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg-alt);padding-block:16px}
+.marq-track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq ul{display:flex;flex:none}
+.marq li{display:flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--ink-2);white-space:nowrap}
+.marq li::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay)}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(72px,10vw,128px);scroll-margin-top:60px}
+.sec-alt{background:var(--bg-alt)}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(32px,5vw,56px);max-width:46rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(36px,7vw,96px);align-items:start}
+.frame{position:relative;max-width:420px}
+.frame::before{content:"";position:absolute;inset:0;border:1.5px solid var(--clay);border-radius:26px;transform:translate(14px,14px)}
+.frame-in{position:relative;border-radius:26px;overflow:hidden;background:var(--tint);box-shadow:var(--shadow)}
+.frame-in img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;transition:transform 1.2s var(--ease)}
+.frame:hover .frame-in img{transform:scale(1.04)}
+.cap{margin-top:26px;font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--muted)}
+.about-copy{display:grid;gap:22px;min-width:0}
+.about-copy p{color:var(--ink-2);max-width:38rem}
+.about-copy p.big{font-family:var(--serif);font-size:clamp(1.35rem,2.3vw,1.7rem);line-height:1.35;color:var(--ink);letter-spacing:-.01em}
+.interests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,6vw,72px)}
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:10px;align-content:start;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--clay) 16%,transparent),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--clay) 45%,var(--line));box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card-k{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;color:var(--clay-ink)}
+.card p{color:var(--ink-2);font-size:.975rem}
+@media (max-width:860px){
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .frame{max-width:min(360px,calc(100% - 14px))}
+  .interests{grid-template-columns:minmax(0,1fr)}
+}
+
+/* research */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.filter{font:inherit;font-size:.9rem;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filter:hover{background:var(--tint)}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filter small{font-family:var(--mono);font-size:.72rem;opacity:.7;margin-left:.35rem}
+.pubs{border-bottom:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 32px;padding:30px 0;border-top:1px solid var(--line);transition:padding .35s var(--ease)}
+.pub.pop{animation:pop .45s var(--ease) backwards}
+.pub-meta{display:grid;gap:8px;align-content:start;justify-items:start}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.badge{font-size:.8rem;font-weight:500;color:var(--clay-ink);background:color-mix(in srgb,var(--clay) 14%,transparent);border-radius:999px;padding:.2rem .7rem}
+.pub-body{display:grid;gap:8px;min-width:0}
+.pub h3{font-size:clamp(1.25rem,2vw,1.5rem);transition:color .25s}
+.pub:hover h3{color:var(--clay-ink)}
+.pub-authors{font-size:.95rem;color:var(--ink-2)}
+.pub-authors b{font-weight:600;color:var(--ink)}
+.pub-venue{font-size:.9rem;color:var(--muted)}
+@media (min-width:861px){.pub:hover{padding-left:14px}}
+@media (max-width:720px){.pub{grid-template-columns:minmax(0,1fr);padding:24px 0}.pub-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}}
+
+/* experience */
+.tl{position:relative;display:grid;gap:clamp(36px,5vw,56px)}
+.tl::before,.tl::after{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;border-radius:2px}
+.tl::before{background:var(--line)}
+.tl::after{background:var(--clay);transform:scaleY(var(--p,1));transform-origin:50% 0}
+.tl-item{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 28px;padding-left:44px}
+.tl-item::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg-alt);border:2px solid var(--clay);z-index:1}
+.tl-item.is-now::before{background:var(--clay);box-shadow:0 0 0 5px color-mix(in srgb,var(--clay) 22%,transparent);animation:glow 2.4s ease-in-out infinite}
+.tl-when{font-family:var(--mono);font-size:.8rem;letter-spacing:.03em;color:var(--muted);padding-top:5px}
+.tl-body{display:grid;gap:10px;min-width:0}
+.tl-org{color:var(--clay-ink);font-weight:500;font-size:.975rem}
+.tl-body li{position:relative;padding-left:18px;color:var(--ink-2);max-width:40rem}
+.tl-body li+li{margin-top:6px}
+.tl-body li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1.5px;background:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.875rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.3rem .85rem;transition:transform .25s var(--ease),border-color .25s,background .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--clay)}
+.tl-note{font-size:.875rem;color:var(--muted);margin-top:4px}
+@media (max-width:720px){.tl-item{grid-template-columns:minmax(0,1fr);padding-left:34px}.tl-when{padding-top:3px}}
+
+/* education */
+.edu-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(36px,7vw,96px);align-items:start}
+.edu-list{display:grid;gap:0}
+.edu{padding:28px 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.edu:last-child{border-bottom:1px solid var(--line)}
+.edu-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}
+.edu-when{font-family:var(--mono);font-size:.8rem;color:var(--muted);letter-spacing:.03em}
+.edu-org{color:var(--clay-ink);font-weight:500;font-size:.975rem}
+.edu p,.edu li{color:var(--ink-2);max-width:38rem}
+.edu ul{display:grid;gap:6px}
+.edu li{position:relative;padding-left:18px}
+.edu li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1.5px;background:var(--muted)}
+.edu-photo{position:sticky;top:96px;justify-self:end;width:100%;max-width:360px}
+.edu-photo .blob-c{position:absolute;z-index:0;width:56%;aspect-ratio:1;border-radius:50%;background:var(--sky);right:-12%;bottom:-6%;animation:drift 10s ease-in-out infinite alternate}
+.arch-edu{aspect-ratio:2/3}
+.arch-edu img{object-position:50% 0%;transition:transform 1.2s var(--ease)}
+.edu-photo:hover .arch-edu img{transform:scale(1.03)}
+@media (max-width:860px){
+  .edu-grid{grid-template-columns:minmax(0,1fr)}
+  .edu-photo{position:relative;top:auto;justify-self:center;max-width:min(300px,78%);order:-1}
+}
+
+/* skills */
+.skills{border-bottom:1px solid var(--line)}
+.skill{display:grid;grid-template-columns:230px minmax(0,1fr);gap:10px 28px;padding:20px 0;border-top:1px solid var(--line);align-items:center}
+.skill-k{font-family:var(--mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,80px);margin-top:clamp(48px,7vw,80px);align-items:start}
+.sub{font-family:var(--serif);font-size:1.6rem;letter-spacing:-.01em;margin-bottom:14px}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows span{color:var(--muted);font-size:.9rem}
+.stack{display:grid;gap:clamp(36px,5vw,48px)}
+@media (max-width:860px){.skill{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+
+/* recognition */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.col h3{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.col h3::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.col li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.col li b{display:block;color:var(--ink);font-weight:600}
+.col li span{font-size:.9rem;color:var(--muted)}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:var(--band);color:var(--band-ink)}
+.contact::before{content:"";position:absolute;width:min(560px,80vw);aspect-ratio:1;border-radius:50%;background:var(--clay);right:-12%;top:-38%;opacity:.9;animation:drift 12s ease-in-out infinite alternate}
+.contact .wrap{position:relative}
+.contact .eyebrow{color:var(--clay)}
+.contact-in{display:grid;gap:28px;padding-block:clamp(72px,10vw,128px) clamp(48px,6vw,72px);scroll-margin-top:60px}
+.contact h2{font-size:clamp(2.4rem,6.4vw,4.8rem);line-height:1.02;max-width:14ch}
+.contact h2 em{color:var(--clay)}
+.contact-lede{color:var(--band-muted);max-width:34rem;font-size:1.125rem}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:8px}
+.mail-addr{font-family:var(--serif);font-size:clamp(1.2rem,3.4vw,2rem);letter-spacing:-.01em;overflow-wrap:anywhere;user-select:all;border-bottom:1.5px solid var(--band-line);padding-bottom:4px}
+.copy{font:inherit;font-size:.9375rem;font-weight:500;display:inline-flex;align-items:center;gap:.5rem;color:var(--band);background:var(--band-ink);border:0;border-radius:11px;padding:.65rem 1.05rem;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s}
+.copy:hover{transform:translateY(-2px);background:var(--clay);color:#fff}
+.copy.is-done{background:var(--clay);color:#fff}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:clamp(28px,5vw,56px);padding-top:28px;border-top:1px solid var(--band-line)}
+.links div{display:grid;gap:4px;align-content:start;min-width:0}
+.links dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--band-muted)}
+.links dd{overflow-wrap:anywhere}
+.links a{text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:4px;transition:color .2s}
+.links a:hover{color:var(--clay)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:22px 28px;border-top:1px solid var(--band-line);font-size:.85rem;color:var(--band-muted)}
+@media (max-width:720px){.links{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- motion ---------- */
+.load{animation:rise .95s var(--ease) backwards;animation-delay:calc(var(--i,0)*85ms + 80ms)}
+.float.load{animation:rise .95s var(--ease) backwards,bob 6s ease-in-out infinite;animation-delay:calc(var(--i,0)*85ms + 80ms),calc(var(--i,0)*85ms + 1.1s)}
+.float-b.load{animation-duration:.95s,7.5s}
+.arch-hero{animation:archIn 1.25s var(--ease) .25s both}
+.arch-hero img{animation:zoomOut 1.7s var(--ease) .25s both}
+.rot svg{animation:wipe 1s var(--ease) 1.15s backwards}
+[data-reveal].in{animation:reveal .85s var(--ease) backwards;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(20px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes reveal{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes archIn{from{clip-path:inset(100% 0 0 0 round 999px 999px 28px 28px)}to{clip-path:inset(0 0 0 0 round 999px 999px 28px 28px)}}
+@keyframes zoomOut{from{transform:scale(1.18)}to{transform:none}}
+@keyframes wipe{from{clip-path:inset(-50% 100% -50% 0)}to{clip-path:inset(-50% 0 -50% 0)}}
+@keyframes drift{from{transform:translate(0,0) rotate(0deg)}to{transform:translate(10px,-14px) rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--clay) 24%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--clay) 8%,transparent)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<header class="head" id="head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Nd</span>Nethmini Devindika</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <section class="hero" id="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="status load" style="--i:0"><span class="pulse" aria-hidden="true"></span>Seeking doctoral research in software engineering and machine learning</p>
+          <h1>
+            <span class="sr-only">Building intelligent systems for transport, retail and education.</span>
+            <span aria-hidden="true">
+              <span class="w load" style="--i:1">Building</span> <span class="w load" style="--i:2">intelligent</span>
+              <span class="w load" style="--i:3">systems</span> <span class="w load" style="--i:4">for</span>
+              <span class="rot-line load" style="--i:5"><span class="rot" id="rot"><span class="is-on">transport</span><span>retail</span><span>education</span><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M1 6 C 14 1, 24 9, 38 5 S 62 1, 76 6 S 92 8, 99 3"/></svg></span>.</span>
+            </span>
+          </h1>
+          <p class="hero-sub load" style="--i:7">I'm <strong>Nethmini Devindika</strong>, a web developer and Master of Information Technology candidate at the University of Colombo School of Computing. I spent eighteen months teaching programming to more than 500 undergraduates, and I now build web systems for a national transport programme.</p>
+          <div class="cta load" style="--i:8">
+            <a class="btn btn-primary" href="#research">See my research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <figure class="portrait" id="portrait">
+          <div class="portrait-in">
+            <span class="blob blob-a" aria-hidden="true"></span>
+            <span class="blob blob-b" aria-hidden="true"></span>
+            <div class="arch arch-hero"><img src="img/headshot.jpg" width="900" height="900" alt="Portrait of Nethmini Devindika, smiling, in a navy blouse"></div>
+            <figcaption class="float float-a load" style="--i:11"><i aria-hidden="true"></i><span><b>Web Development Officer</b><span>Makumbura Multimodal Centre</span></span></figcaption>
+            <div class="float float-b load" style="--i:13"><i aria-hidden="true"></i><span><b>MIT candidate</b><span>UCSC, January 2027</span></span></div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="facts load" style="--i:10">
+        <div class="fact"><p class="fact-n"><span data-count="3.53" data-dec="2">3.53</span></p><p class="fact-l">GPA out of 4.00, BSc (Hons), Second Class Upper Division</p></div>
+        <div class="fact"><p class="fact-n"><span data-count="500">500</span><sup>+</sup></p><p class="fact-l">undergraduates taught foundational programming</p></div>
+        <div class="fact"><p class="fact-n"><span data-count="10">10</span><sup>+</sup></p><p class="fact-l">student research and IT projects supervised</p></div>
+        <div class="fact"><p class="fact-n"><span data-count="2">2</span></p><p class="fact-l">peer-reviewed conference papers co-authored</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- marquee -->
+  <div class="marq" aria-hidden="true">
+    <div class="marq-track">
+      <ul><li>Java</li><li>Python</li><li>Machine learning</li><li>JavaScript</li><li>Node.js</li><li>PHP</li><li>C#</li><li>MySQL</li><li>Microsoft Azure</li><li>Web systems</li><li>Teaching</li><li>Research supervision</li></ul>
+      <ul><li>Java</li><li>Python</li><li>Machine learning</li><li>JavaScript</li><li>Node.js</li><li>PHP</li><li>C#</li><li>MySQL</li><li>Microsoft Azure</li><li>Web systems</li><li>Teaching</li><li>Research supervision</li></ul>
+    </div>
+  </div>
+
+  <!-- about -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <figure data-reveal>
+          <div class="frame">
+            <div class="frame-in"><img src="img/saree.jpg" width="853" height="1280" alt="Nethmini Devindika in a blue saree on graduation day, holding her gown over one arm"></div>
+          </div>
+          <figcaption class="cap">Graduation day, BSc (Hons) in Information Technology</figcaption>
+        </figure>
+        <div class="about-copy" data-stagger>
+          <p class="eyebrow">About</p>
+          <h2>A developer who <em>teaches</em>, and a teacher who builds.</h2>
+          <p class="big">I hold a BSc (Hons) in Information Technology from General Sir John Kotelawala Defence University, and I'm completing a Master of Information Technology at the University of Colombo School of Computing in January 2027.</p>
+          <p>For eighteen months I worked as an Lecturer (Temporary) at Kotelawala Defence University, teaching programming to more than 500 undergraduates and supervising more than 10 student research projects. One of those projects won Best Oral Presentation at the 18th KDU International Research Conference.</p>
+          <p>I've co-authored peer-reviewed conference papers on AI-based route suggestion and on gender-based violence against women with disabilities. Today I develop internal web systems for a national transport infrastructure programme under the Ministry of Transport, Highways and Urban Development. My next step is doctoral research in software engineering and machine learning.</p>
+        </div>
+      </div>
+
+      <div class="interests" data-stagger>
+        <article class="card">
+          <p class="card-k">RESEARCH INTEREST / AI</p>
+          <h3>Artificial Intelligence</h3>
+          <p>Intelligent systems for transport, retail and education.</p>
+        </article>
+        <article class="card">
+          <p class="card-k">RESEARCH INTEREST / ML</p>
+          <h3>Machine Learning</h3>
+          <p>Applied predictive modelling and data-driven decision support.</p>
+        </article>
+        <article class="card">
+          <p class="card-k">RESEARCH INTEREST / SE</p>
+          <h3>Software Engineering</h3>
+          <p>Design, development and evaluation of web-based information systems.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- research -->
+  <section class="sec sec-alt" id="research">
+    <div class="wrap">
+      <div class="sec-head" data-stagger>
+        <p class="eyebrow">Research and publications</p>
+        <h2>Papers I've written, and work I've <em>supervised</em>.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter publications" data-reveal>
+        <button class="filter" type="button" id="f-all" data-filter="all" aria-pressed="true">All<small>5</small></button>
+        <button class="filter" type="button" id="f-conf" data-filter="conference" aria-pressed="false">Conference papers<small>2</small></button>
+        <button class="filter" type="button" id="f-sup" data-filter="supervised" aria-pressed="false">Supervised<small>1</small></button>
+        <button class="filter" type="button" id="f-unp" data-filter="unpublished" aria-pressed="false">Unpublished<small>2</small></button>
+      </div>
+      <div class="pubs" id="pubs">
+        <article class="pub" data-kind="conference" data-reveal>
+          <div class="pub-meta"><span class="tag">Conference paper · 2026</span><span class="badge">Oral presentation</span></div>
+          <div class="pub-body">
+            <h3>Medicalized Gender-Based Violence: Forced Sterilization and Reproductive Control of Women with Disabilities</h3>
+            <p class="pub-authors"><b>K.B.G.S.N. Devindika</b> and M.T.E. Ranasinghe</p>
+            <p class="pub-venue">International Conference on Equity and Diversity (ICED 2026), University of Sri Jayewardenepura, Sri Lanka. Published in proceedings.</p>
+          </div>
+        </article>
+        <article class="pub" data-kind="conference" data-reveal>
+          <div class="pub-meta"><span class="tag">Conference paper</span></div>
+          <div class="pub-body">
+            <h3>SmartRoute: AI-Based Tracking and Route Suggestion for Sri Lanka</h3>
+            <p class="pub-authors">A. Mahagamage, M.M.R.K.B. Mahiti and <b>K.B.G.S.N. Devindika</b></p>
+            <p class="pub-venue">18th International Research Conference, General Sir John Kotelawala Defence University, Sri Lanka.</p>
+          </div>
+        </article>
+        <article class="pub" data-kind="supervised" data-reveal>
+          <div class="pub-meta"><span class="tag">Supervised work</span><span class="badge">Best Oral Presentation</span></div>
+          <div class="pub-body">
+            <h3>AI-Powered Smart Retail Management System with Dynamic Inventory Prediction and Waste Reduction</h3>
+            <p class="pub-authors">M.M.R.K.B. Mahiti, M.T.E. Ranasinghe, K.G.C.K. Kumarasinghe, P.A.K. Kalara and H.M.P.I. Dissanayake. Supervisor: <b>K.B.G.S.N. Devindika</b></p>
+            <p class="pub-venue">18th International Research Conference, General Sir John Kotelawala Defence University.</p>
+          </div>
+        </article>
+        <article class="pub" data-kind="unpublished" data-reveal>
+          <div class="pub-meta"><span class="tag">Unpublished work</span></div>
+          <div class="pub-body">
+            <h3>A Study on Improving the Quality and Convenience of Online Exams by Developing a Virtual Exam Proctoring System</h3>
+            <p class="pub-authors"><b>K.B.G.S.N. Devindika</b> and B.M.T.N. Rathnayake</p>
+            <p class="pub-venue">Student Symposium, General Sir John Kotelawala Defence University.</p>
+          </div>
+        </article>
+        <article class="pub" data-kind="unpublished" data-reveal>
+          <div class="pub-meta"><span class="tag">Unpublished work</span></div>
+          <div class="pub-body">
+            <h3>Ergonomic and Modular Design Approaches for Gaming Mouse Peripherals: Enhancing Performance and User Efficiency</h3>
+            <p class="pub-authors">B.H.A.H. Sadathanna, T.P.S.D. Perera, K.V.P.M. Sewmini, D.G. Aluthge, J.G.J.B. Gamage, H.M.S.N. Herath, W.S.S.A.S. Kumara, D.P.R. Pabasara and <b>K.B.G.S.N. Devindika</b></p>
+            <p class="pub-venue">International Conference on Resource Efficiency Towards Sustainability.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- experience -->
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="sec-head" data-stagger>
+        <p class="eyebrow">Experience</p>
+        <h2>From telecom software to the <em>lecture hall</em> to public transport.</h2>
+      </div>
+      <ol class="tl" id="tl">
+        <li class="tl-item is-now" data-reveal>
+          <p class="tl-when">Mar 2026 – Present</p>
+          <div class="tl-body">
+            <h3>Web Development Officer</h3>
+            <p class="tl-org">Makumbura Multimodal Centre · Ministry of Transport, Highways and Urban Development</p>
+            <ul>
+              <li>Develop and maintain internal web-based applications supporting centre operations under the Urban Transport Development Project.</li>
+              <li>Work across the development lifecycle, from requirements gathering and database design to implementation and support.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <p class="tl-when">Jun 2024 – Dec 2025</p>
+          <div class="tl-body">
+            <h3>Lecturer (Temporary)</h3>
+            <p class="tl-org">Department of Information Technology, Faculty of Computing · General Sir John Kotelawala Defence University</p>
+            <ul>
+              <li>Taught foundational programming modules to more than 500 undergraduate students.</li>
+              <li>Served as lead lecturer for selected modules; conducted laboratory sessions and provided academic support for others.</li>
+              <li>Supervised student research and IT project development.</li>
+              <li>Contributed to departmental academic activities and administrative coordination.</li>
+            </ul>
+            <p class="tl-note">Teaching interests</p>
+            <div class="chips"><span class="chip">Computer programming (Java)</span><span class="chip">Web technologies (HTML, CSS, JavaScript)</span><span class="chip">Database management systems (MySQL)</span></div>
+          </div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <p class="tl-when">May 2024 – Jun 2024</p>
+          <div class="tl-body">
+            <h3>IT Assistant</h3>
+            <p class="tl-org">NGO Management Development Centre</p>
+            <ul>
+              <li>Assisted with database management and preparation of system documentation.</li>
+              <li>Supported data handling, reporting and updates to database structures.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item" data-reveal>
+          <p class="tl-when">Jul 2023 – Jan 2024</p>
+          <div class="tl-body">
+            <h3>Intern Software Developer</h3>
+            <p class="tl-org">Sri Lanka Telecom PLC</p>
+            <ul>
+              <li>Developed software modules and contributed to coding, debugging and requirement analysis.</li>
+              <li>Worked with the senior engineering team on telecommunications software projects.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- education -->
+  <section class="sec sec-alt" id="education">
+    <div class="wrap">
+      <div class="edu-grid">
+        <div>
+          <div class="sec-head" data-stagger>
+            <p class="eyebrow">Education</p>
+            <h2>Two degrees, and a place on the <em>Dean's List</em> twice.</h2>
+          </div>
+          <div class="edu-list">
+            <article class="edu" data-reveal>
+              <div class="edu-top"><h3>Master of Information Technology</h3><span class="edu-when">In progress · Jan 2027</span></div>
+              <p class="edu-org">University of Colombo School of Computing, Sri Lanka</p>
+              <p>Expected completion January 2027.</p>
+            </article>
+            <article class="edu" data-reveal>
+              <div class="edu-top"><h3>BSc (Hons) in Information Technology</h3><span class="edu-when">Feb 2020 – Jan 2024</span></div>
+              <p class="edu-org">General Sir John Kotelawala Defence University, Ratmalana, Sri Lanka</p>
+              <ul>
+                <li>Second Class Upper Division Honours, GPA 3.53/4.00.</li>
+                <li>Dean's List in 2020 (GPA 3.67) and 2022 (GPA 3.58).</li>
+                <li>Final year individual research project: Virtual Exam Proctoring System, a web application for automated online exam proctoring without human invigilators.</li>
+                <li>Research supervisor: Mrs. D. Gunasekara.</li>
+              </ul>
+            </article>
+            <article class="edu" data-reveal>
+              <div class="edu-top"><h3>Professional diplomas</h3><span class="edu-when">2015 – 2019</span></div>
+              <ul>
+                <li>Diploma in Information Technology with E-Commerce, Esoft Metro Campus, 2015–2016 (Pearson international certificate awarded 2016–2017).</li>
+                <li>Diploma in English Language, Esoft Metro Campus, 2015–2016 (Pearson international certificate awarded 2016–2017).</li>
+                <li>Diploma in English Language, British Way English Academy, 2018–2019.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <figure class="edu-photo" data-reveal>
+          <span class="blob-c" aria-hidden="true"></span>
+          <div class="arch arch-edu"><img src="img/graduation.jpg" width="1000" height="1500" alt="Nethmini Devindika in graduation robes and a red garland, holding her degree scroll"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head" data-stagger>
+        <p class="eyebrow">Skills and certifications</p>
+        <h2>The tools I work with <em>every day</em>.</h2>
+      </div>
+      <div class="skills">
+        <div class="skill" data-reveal><p class="skill-k">Programming</p><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C#</span><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">Node.js</span></div></div>
+        <div class="skill" data-reveal><p class="skill-k">Machine learning</p><div class="chips"><span class="chip">Python machine learning libraries</span></div></div>
+        <div class="skill" data-reveal><p class="skill-k">Databases</p><div class="chips"><span class="chip">MySQL</span><span class="chip">Relational database design</span><span class="chip">Database administration</span></div></div>
+        <div class="skill" data-reveal><p class="skill-k">Web development</p><div class="chips"><span class="chip">Web application development</span><span class="chip">Debugging</span><span class="chip">Requirements analysis</span></div></div>
+        <div class="skill" data-reveal><p class="skill-k">Cloud and networking</p><div class="chips"><span class="chip">Microsoft Azure</span><span class="chip">CCNA fundamentals</span></div></div>
+        <div class="skill" data-reveal><p class="skill-k">Productivity</p><div class="chips"><span class="chip">Microsoft Office (advanced)</span><span class="chip">Technical documentation</span></div></div>
+      </div>
+
+      <div class="two">
+        <div data-reveal>
+          <h3 class="sub">Certifications</h3>
+          <ul class="rows">
+            <li>Introduction to Structured Query Language (SQL) <span>Coursera</span></li>
+            <li>Relational Database Administration (DBA) <span>Coursera</span></li>
+            <li>Programming with JavaScript <span>Meta, Coursera</span></li>
+            <li>Python for Beginners <span>University of Moratuwa</span></li>
+            <li>Azure Fundamentals <span>Microsoft</span></li>
+            <li>CCNAv7: Introduction to Networks <span>Cisco Networking Academy</span></li>
+            <li>Cloud Skills Challenge <span>Edvicon International</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <h3 class="sub">Languages</h3>
+          <ul class="rows">
+            <li>Sinhala <span>Native</span></li>
+            <li>English <span>Professional working proficiency</span></li>
+            <li>Tamil <span>Intermediate</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- recognition -->
+  <section class="sec sec-alt" id="recognition">
+    <div class="wrap">
+      <div class="sec-head" data-stagger>
+        <p class="eyebrow">Recognition and service</p>
+        <h2>Awards, reviewing and <em>community</em>.</h2>
+      </div>
+      <div class="cols" data-stagger>
+        <div class="col">
+          <h3>Awards and honours</h3>
+          <ul>
+            <li><b>Best Oral Presentation</b><span>As supervisor of the student team, 18th International Research Conference, KDU</span></li>
+            <li><b>Dean's List, 2022</b><span>General Sir John Kotelawala Defence University, GPA 3.58</span></li>
+            <li><b>Dean's List, 2020</b><span>General Sir John Kotelawala Defence University, GPA 3.67</span></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Academic service</h3>
+          <ul>
+            <li><b>Reviewer</b><span>International Research Conference (IRC), KDU</span></li>
+            <li><b>Organising Committee Member</b><span>International Research Conference (IRC), KDU</span></li>
+            <li><b>Organising Committee Member</b><span>Student Symposium, KDU</span></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Memberships and volunteering</h3>
+          <ul>
+            <li><b>Content Creator</b><span>IEEE, General Sir John Kotelawala Defence University</span></li>
+            <li><b>Volunteer</b><span>IEEE Women in Engineering (WIE), General Sir John Kotelawala Defence University</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- contact -->
+<footer class="contact">
+  <div class="wrap">
+    <div class="contact-in" id="contact">
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h2 data-reveal>Let's talk about <em>research</em>.</h2>
+      <p class="contact-lede" data-reveal>I'm looking for doctoral research opportunities in software engineering and machine learning, and I'm glad to hear about collaborations and teaching too.</p>
+      <div class="mail" data-reveal>
+        <span class="mail-addr" id="mail">subodhiniekariyawasam@gmail.com</span>
+        <button class="copy" id="copyBtn" type="button"><span id="copyLabel">Copy email</span></button>
+      </div>
+      <dl class="links" data-reveal>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/nethmini-devindika" target="_blank" rel="noopener">linkedin.com/in/nethmini-devindika</a></dd></div>
+        <div><dt>Based in</dt><dd>Weligama, Sri Lanka</dd></div>
+        <div><dt>References</dt><dd>Available on request</dd></div>
+      </dl>
+    </div>
+    <div class="foot">
+      <span>Kariyawasam Bendigoda Gamage Subodhinie Nethmini Devindika</span>
+      <span>Information Technology · Software Engineering · Machine Learning</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* mobile menu */
+  var nav=$('#nav'),menuBtn=$('#menuBtn');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'Close':'Menu';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('is-open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menu'}
+  });
+
+  /* rotating word */
+  var rot=$('#rot'),words=$$('span',rot),line=$('svg',rot),cur=0;
+  function fit(){rot.style.width=words[cur].offsetWidth+'px'}
+  function next(){
+    var prev=words[cur];cur=(cur+1)%words.length;
+    prev.classList.remove('is-on');prev.classList.add('is-out');
+    words[cur].classList.remove('is-out');words[cur].classList.add('is-on');
+    fit();setTimeout(function(){prev.classList.remove('is-out')},650);
+    if(line.animate)line.animate([{clipPath:'inset(-50% 100% -50% 0)'},{clipPath:'inset(-50% 0 -50% 0)'}],{duration:800,delay:200,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+    fit();if(!reduce)setInterval(function(){if(!document.hidden)next()},2600);
+  });
+  window.addEventListener('resize',fit);
+
+  /* count-up */
+  function count(el){
+    if(reduce||el._done)return;el._done=1;
+    var end=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=performance.now(),dur=1400;
+    (function tick(now){
+      var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=(end*e).toFixed(dec);
+      if(p<1)requestAnimationFrame(tick);else el.textContent=end.toFixed(dec);
+    })(t0);
+  }
+
+  /* scroll reveals: content is visible at rest and only animates as it first scrolls in */
+  $$('[data-stagger]').forEach(function(p){
+    $$(':scope > *',p).forEach(function(c,i){c.setAttribute('data-reveal','');c.style.setProperty('--d',(i*85)+'ms')});
+  });
+  var hasIO='IntersectionObserver' in window;
+  if(hasIO&&!reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in')}});
+    },{threshold:0});
+    $$('[data-reveal]').forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight)io.observe(el)});
+  }
+  if(hasIO){
+    var cio=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){cio.unobserve(e.target);setTimeout(function(){count(e.target)},e.target.closest('.load')?900:0)}});
+    },{threshold:.6});
+    $$('[data-count]').forEach(function(el){cio.observe(el)});
+
+    /* nav highlight */
+    var links={};$$('.nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var sio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        Object.keys(links).forEach(function(k){links[k].classList.toggle('is-active',k===e.target.id&&k!=='contact')});
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    $$('main section[id], #contact').forEach(function(s){sio.observe(s)});
+  }
+
+  /* scroll progress, sticky border, timeline fill */
+  var bar=$('#bar'),head=$('#head'),tl=$('#tl'),ticking=false;
+  function onScroll(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight,y=window.scrollY||0;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    head.classList.toggle('is-stuck',y>8);
+    if(!reduce){
+      var r=tl.getBoundingClientRect(),p=(window.innerHeight*.62-r.top)/r.height;
+      tl.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3));
+    }
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  window.addEventListener('resize',onScroll);onScroll();
+
+  /* pointer effects */
+  var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine&&!reduce){
+    $$('.card').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect();
+        c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+      });
+    });
+    var hero=$('#hero'),pin=$('.portrait-in');
+    hero.addEventListener('pointermove',function(e){
+      var r=pin.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/window.innerWidth,dy=(e.clientY-(r.top+r.height/2))/window.innerHeight;
+      pin.style.setProperty('--ry',(dx*9).toFixed(2)+'deg');pin.style.setProperty('--rx',(-dy*9).toFixed(2)+'deg');
+    });
+    hero.addEventListener('pointerleave',function(){pin.style.setProperty('--ry','0deg');pin.style.setProperty('--rx','0deg')});
+  }
+
+  /* publication filter */
+  var filters=$$('.filter'),pubs=$$('.pub');
+  filters.forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.filter;
+      filters.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      pubs.forEach(function(p){
+        var show=k==='all'||p.dataset.kind===k;
+        p.hidden=!show;p.classList.remove('in','pop');
+        if(show){void p.offsetWidth;p.classList.add('pop')}
+      });
+    });
+  });
+
+  /* copy email */
+  var copyBtn=$('#copyBtn'),copyLabel=$('#copyLabel'),mail=$('#mail');
+  function selectMail(){var r=document.createRange();r.selectNodeContents(mail);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  copyBtn.addEventListener('click',function(){
+    function done(msg){copyLabel.textContent=msg;copyBtn.classList.add('is-done');setTimeout(function(){copyLabel.textContent='Copy email';copyBtn.classList.remove('is-done')},2200)}
+    try{
+      navigator.clipboard.writeText(mail.textContent).then(function(){done('Copied')},function(){selectMail();done('Selected, press copy')});
+    }catch(err){selectMail();done('Selected, press copy')}
+  });
+
+  /* hero backdrop: a street network with a suggested route tracing across it */
+  (function(){
+    var c=$('#net');if(!c||!c.getContext)return;
+    var ctx=c.getContext('2d'),W=0,H=0,cols=0,rows=0,nodes=[],edges=[],adj=[],route=null,running=false,col={};
+    function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+    function colors(){var s=getComputedStyle(root);col.line=s.getPropertyValue('--net').trim()||'#DCD7C9';col.clay=s.getPropertyValue('--clay').trim()||'#D97757'}
+    function build(){
+      var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+      W=r.width;H=r.height;c.width=Math.round(W*d);c.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+      var gap=W<720?60:86,R=rng(11);cols=Math.floor(W/gap)+2;rows=Math.floor(H/gap)+2;nodes=[];edges=[];adj=[];
+      for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){nodes.push({x:(x-.5)*gap+(R()-.5)*gap*.5,y:(y-.5)*gap+(R()-.5)*gap*.5});adj.push([])}
+      function link(a,b){edges.push([a,b]);adj[a].push(b);adj[b].push(a)}
+      for(y=0;y<rows;y++)for(x=0;x<cols;x++){
+        var i=y*cols+x;
+        if(x<cols-1&&R()<.82)link(i,i+1);
+        if(y<rows-1&&R()<.82)link(i,i+cols);
+        if(x<cols-1&&y<rows-1&&R()<.16)link(i,i+cols+1);
+      }
+      colors();route=null;
+    }
+    function pick(now){
+      var wide=W>=860;
+      for(var tries=0;tries<10;tries++){
+        var a=wide?Math.floor(rows*Math.random())*cols+Math.floor(cols*(.45+Math.random()*.12)):Math.floor(rows*(.45+Math.random()*.2))*cols,
+            b=wide?Math.floor(rows*Math.random())*cols+cols-1:Math.floor(rows*(.55+Math.random()*.35))*cols+cols-1;
+        if(a===b||!nodes[a]||!nodes[b])continue;
+        var prev={},q=[a],seen={};seen[a]=1;
+        while(q.length){
+          var n=q.shift();if(n===b)break;
+          var nb=adj[n].slice().sort(function(){return Math.random()-.5});
+          for(var j=0;j<nb.length;j++)if(!seen[nb[j]]){seen[nb[j]]=1;prev[nb[j]]=n;q.push(nb[j])}
+        }
+        if(!seen[b])continue;
+        var path=[b];while(path[0]!==a)path.unshift(prev[path[0]]);
+        if(path.length<4)continue;
+        var len=0,seg=[];
+        for(var k=1;k<path.length;k++){var p0=nodes[path[k-1]],p1=nodes[path[k]],l=Math.hypot(p1.x-p0.x,p1.y-p0.y);seg.push(l);len+=l}
+        var dur=Math.max(2200,len*5.5);
+        return {path:path,seg:seg,len:len,start:now,dur:dur,end:now+dur+2400};
+      }
+      return null;
+    }
+    function draw(now){
+      ctx.clearRect(0,0,W,H);
+      ctx.lineWidth=1;ctx.strokeStyle=col.line;ctx.beginPath();
+      for(var i=0;i<edges.length;i++){var a=nodes[edges[i][0]],b=nodes[edges[i][1]];ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}
+      ctx.stroke();
+      ctx.fillStyle=col.line;
+      for(i=0;i<nodes.length;i++){ctx.beginPath();ctx.arc(nodes[i].x,nodes[i].y,2.4,0,6.2832);ctx.fill()}
+      if(!route||now>route.end){colors();route=pick(now)}
+      if(!route)return;
+      var t=now-route.start,p=Math.min(1,t/route.dur);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      var fade=t>route.dur+1400?Math.max(0,1-(t-route.dur-1400)/800):1,left=route.len*p,first=nodes[route.path[0]],hx=first.x,hy=first.y;
+      ctx.globalAlpha=fade;ctx.strokeStyle=col.clay;ctx.fillStyle=col.clay;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(first.x,first.y);
+      for(var k=1;k<route.path.length&&left>0;k++){
+        var p0=nodes[route.path[k-1]],p1=nodes[route.path[k]],f=Math.min(1,left/route.seg[k-1]);
+        hx=p0.x+(p1.x-p0.x)*f;hy=p0.y+(p1.y-p0.y)*f;ctx.lineTo(hx,hy);left-=route.seg[k-1];
+      }
+      ctx.stroke();
+      ctx.beginPath();ctx.arc(first.x,first.y,4.5,0,6.2832);ctx.fill();
+      ctx.beginPath();ctx.arc(hx,hy,5.5,0,6.2832);ctx.fill();
+      ctx.globalAlpha=fade*.25;ctx.beginPath();ctx.arc(hx,hy,11,0,6.2832);ctx.fill();
+      ctx.globalAlpha=1;
+    }
+    function loop(now){if(!running)return;draw(now);requestAnimationFrame(loop)}
+    function start(){if(running||reduce)return;running=true;requestAnimationFrame(loop)}
+    function stop(){running=false}
+    build();
+    if(reduce){route=pick(0);if(route){route.start=-route.dur-1}draw(0)}
+    else if(hasIO){new IntersectionObserver(function(es){es[0].isIntersecting?start():stop()}).observe(c)}
+    else start();
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(c.getBoundingClientRect().bottom>0)start()});
+    var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();if(reduce){route=pick(0);if(route)route.start=-route.dur-1;draw(0)}},180)});
+  })();
+})();
+</script>
+
+</body></html>
